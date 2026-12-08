@@ -1,0 +1,6 @@
+{
+  "name": "Arievegold Concept",
+  "description": "Residential estates, serviced plots, and direct site-inspection scheduling across FCT, Abuja, Nigeria.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

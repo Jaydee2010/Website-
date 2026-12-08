@@ -1,0 +1,288 @@
+@import "tailwindcss";
+
+/* ─── DESIGN SYSTEM TOKENS ("Survey & Settlement") ─── */
+:root {
+  --pine: #12332B;
+  --bone: #F4EFE6;
+  --paper: #FBF8F2;
+  --brass: #B8893B;
+  --brass-lt: #D4AE68;
+  --brass-dk: #7A5714;
+  --laterite: #A4492B;
+  --ink: #14110F;
+  --granite: #4A4540;
+  --stone: #DDD5C6;
+  --whatsapp: #25D366;
+
+  /* Motion System */
+  --ease-survey: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-micro: 200ms;
+  --dur-reveal: 750ms;
+}
+
+@theme {
+  --color-pine: #12332B;
+  --color-bone: #F4EFE6;
+  --color-paper: #FBF8F2;
+  --color-brass: #B8893B;
+  --color-brass-lt: #D4AE68;
+  --color-brass-dk: #7A5714;
+  --color-laterite: #A4492B;
+  --color-ink: #14110F;
+  --color-granite: #4A4540;
+  --color-stone: #DDD5C6;
+  --color-whatsapp: #25D366;
+
+  --font-display: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-body: "Hanken Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* ─── BASE & ACCESSIBILITY ─── */
+html {
+  background-color: var(--bone);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--bone);
+  color: var(--ink);
+  margin: 0;
+  overflow-x: clip;
+}
+
+/* Custom brass focus ring visible on both bone and pine */
+:focus-visible {
+  outline: 2px solid var(--brass);
+  outline-offset: 2px;
+}
+
+.bg-pine :focus-visible {
+  outline-color: var(--brass-lt);
+}
+
+/* Skip to content link */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 100;
+  background-color: var(--pine);
+  color: var(--bone);
+  border: 1px solid var(--brass);
+  padding: 10px 18px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: transform var(--dur-micro) var(--ease-survey);
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+/* ─── TYPOGRAPHY UTILITIES ─── */
+.font-display {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  text-wrap: balance;
+}
+
+.eyebrow-label {
+  font-size: 11px;
+  line-height: 1.4;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ─── COHESIVE IMAGE TREATMENT ─── */
+.abuja-grade {
+  filter: saturate(0.92) sepia(0.06);
+}
+
+/* ─── LINK UNDERLINE GROW FROM LEFT ─── */
+.link-underline {
+  position: relative;
+  display: inline-block;
+}
+
+.link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--dur-micro) var(--ease-survey);
+}
+
+.link-underline:hover::after,
+.link-underline:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* ─── HERO LOAD CHOREOGRAPHY ─── */
+@keyframes hero-image-settle {
+  from {
+    transform: scale(1.08);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes hero-line-rise {
+  from {
+    opacity: 0;
+    transform: translateY(105%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes nav-fade-down {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-hero-image {
+  animation: hero-image-settle 900ms var(--ease-survey) both;
+}
+
+.animate-hero-line {
+  display: inline-block;
+  animation: hero-line-rise 750ms var(--ease-survey) both;
+}
+
+.animate-hero-sub {
+  animation: hero-fade-up 700ms var(--ease-survey) 260ms both;
+}
+
+.animate-hero-cta {
+  animation: hero-fade-up 700ms var(--ease-survey) 380ms both;
+}
+
+.animate-nav-down {
+  animation: nav-fade-down 550ms var(--ease-survey) both;
+}
+
+/* ─── FORM VALIDATION SHAKE & CHECKMARK DRAW ─── */
+@keyframes survey-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+.animate-shake {
+  animation: survey-shake 420ms var(--ease-survey);
+}
+
+@keyframes check-draw {
+  from {
+    stroke-dashoffset: 64;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-check-draw {
+  stroke-dasharray: 64;
+  stroke-dashoffset: 64;
+  animation: check-draw 650ms var(--ease-survey) 120ms forwards;
+}
+
+/* ─── WHATSAPP FAB FLOAT + PULSE ─── */
+@keyframes wa-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes wa-pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  28%, 100% {
+    transform: scale(1.42);
+    opacity: 0;
+  }
+}
+
+.animate-wa-float {
+  animation: wa-float 5.5s var(--ease-survey) infinite;
+}
+
+.animate-wa-pulse {
+  animation: wa-pulse-ring 6s var(--ease-survey) infinite;
+}
+
+/* ─── HORIZONTAL CAROUSEL SCROLLBAR SUPPRESSION ─── */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* ─── REDUCED MOTION OVERRIDES ─── */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-hero-image,
+  .animate-hero-line,
+  .animate-hero-sub,
+  .animate-hero-cta,
+  .animate-nav-down,
+  .animate-shake,
+  .animate-wa-float,
+  .animate-wa-pulse {
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+  .animate-check-draw {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+  * {
+    transition-duration: 140ms !important;
+  }
+}
